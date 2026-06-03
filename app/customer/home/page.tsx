@@ -37,6 +37,8 @@ export default function CustomerHome() {
           restoran kami.
         </p>
       </section>
+
+      
     </main>
   );
 }

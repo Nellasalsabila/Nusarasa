@@ -105,8 +105,8 @@
 
 
   // Buat order baru
-export async function createOrder(data: {
-  userId: number;
+
+ export async function createOrder(data: {
   menuId: number;
   quantity: number;
 }) {
@@ -126,8 +126,20 @@ export async function createOrder(data: {
 
   const result = await response.json();
 
+  console.log(
+  "CREATE ORDER RESULT:",
+  JSON.stringify(result, null, 2)
+);
+
+console.log(
+  "CREATE ORDER PAYLOAD:",
+  JSON.stringify(data, null, 2)
+);
+
   if (!response.ok) {
-    throw new Error(result.message);
+    throw new Error(
+      result.message || "Gagal membuat order"
+    );
   }
 
   return result;

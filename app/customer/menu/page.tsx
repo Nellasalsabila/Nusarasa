@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getMenus } from "@/lib/menu";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { addToCart } from "@/lib/cart";
 
 export default function CustomerMenu() {
   const [menus, setMenus] = useState<any[]>([]);
@@ -25,9 +26,21 @@ export default function CustomerMenu() {
     }
   }
 
+  function handleAddCart(menu: any) {
+    addToCart({
+      menuId: menu.id,
+      name: menu.name,
+      price: menu.price,
+      quantity: 1,
+    });
+
+    toast.success(`${menu.name} ditambahkan ke keranjang`);
+  }
+
   const filteredMenus = menus.filter((menu) => {
     const matchSearch = menu.name.toLowerCase().includes(search.toLowerCase());
-    const matchCategory = category === "Semua" || menu.category?.name === category;
+    const matchCategory =
+      category === "Semua" || menu.category?.name === category;
     return matchSearch && matchCategory;
   });
 
@@ -77,11 +90,15 @@ export default function CustomerMenu() {
                 <span className="bg-[#f8f4ed] text-[#541A1A] px-3 py-1 rounded-full text-xs font-medium">
                   {menu.category?.name}
                 </span>
-                <h3 className="text-2xl font-bold text-[#541A1A] mt-4">{menu.name}</h3>
+                <h3 className="text-2xl font-bold text-[#541A1A] mt-4">
+                  {menu.name}
+                </h3>
               </div>
               <span
                 className={`px-3 py-1 rounded-full text-xs font-medium ${
-                  menu.stock > 0 ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
+                  menu.stock > 0
+                    ? "bg-green-100 text-green-700"
+                    : "bg-red-100 text-red-700"
                 }`}
               >
                 Stock {menu.stock}
@@ -97,10 +114,17 @@ export default function CustomerMenu() {
 
             <div className="flex gap-3 mt-8">
               <button
-                onClick={() => router.push(`/customer/orders/${menu.id}`)}
+                onClick={() => handleAddCart(menu)}
                 className="flex-1 bg-[#541A1A] text-white py-3 rounded-2xl cursor-pointer"
               >
-                Pesan
+                Tambah Keranjang
+              </button>
+
+              <button
+                onClick={() => router.push("/customer/cart")}
+                className="px-6 border border-[#541A1A] text-[#541A1A] rounded-2xl cursor-pointer"
+              >
+                Keranjang
               </button>
             </div>
           </div>
@@ -109,7 +133,9 @@ export default function CustomerMenu() {
 
       {filteredMenus.length === 0 && (
         <div className="bg-white rounded-3xl p-12 text-center mt-8">
-          <h2 className="text-2xl font-semibold text-[#541A1A]">Menu Tidak Ditemukan</h2>
+          <h2 className="text-2xl font-semibold text-[#541A1A]">
+            Menu Tidak Ditemukan
+          </h2>
           <p className="text-gray-500 mt-2">Coba gunakan kata kunci lain.</p>
         </div>
       )}

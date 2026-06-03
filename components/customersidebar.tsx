@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   UtensilsCrossed,
   ShoppingBasket,
+  Banknote,
 } from "lucide-react";
 
 export default function CustomerSidebar() {
@@ -26,14 +27,19 @@ export default function CustomerSidebar() {
       href: "/customer/menu",
       icon: <UtensilsCrossed size={18} />,
     },
-  
+
     {
       name: " Pembayaran",
       href: "/customer/payment",
-      icon: <ShoppingBasket size={18} />,
+      icon: <Banknote size={18} />,
     },
-  
 
+    {
+      name: "Keranjang",
+      href: "/customer/cart",
+      icon: <ShoppingBasket size={18}/>
+    }
+    
   ];
 
   return (

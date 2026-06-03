@@ -29,7 +29,7 @@ export function SignupForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("CUSTOMER");
+  const [role, setRole] = useState("");
 
   async function handleRegister(event: SubmitEvent<HTMLFormElement>) {
     try {
@@ -46,7 +46,7 @@ export function SignupForm({
 
       console.log("ROLE:", role);
       console.log("PAYLOAD:", payload);
-      
+
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -163,6 +163,8 @@ export function SignupForm({
 
                       <SelectContent className="rounded-xl border-[#541A1A]">
                         <SelectItem value="ADMIN">Admin</SelectItem>
+
+                        <SelectItem value="KASIR">Kasir</SelectItem>
 
                         <SelectItem value="CUSTOMER">Customer</SelectItem>
                       </SelectContent>

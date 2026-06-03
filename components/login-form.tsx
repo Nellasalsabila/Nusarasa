@@ -12,14 +12,20 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
+//menyimpan state data yang bisa berubah
 export function LoginForm(props: React.ComponentProps<"div">) {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
+  // navigasi halaman
   const router = useRouter();
+
+  // fungsi utama proses login
   async function handleLogin(event: SubmitEvent<HTMLFormElement>) {
+    //mencegah browser melakukan refresh saat tombol login ditekan.
     event.preventDefault();
+    // Mengambil URL backend
 
     try {
       const url = `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/login`;
@@ -30,7 +36,7 @@ export function LoginForm(props: React.ComponentProps<"div">) {
       };
 
       console.log("URL:", url);
-
+      //Mengirim request login ke server.
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -44,7 +50,7 @@ export function LoginForm(props: React.ComponentProps<"div">) {
       const responseData = await response.json();
 
       console.log("Response Data:", responseData);
-
+      //memproses pesan dari backend
       const message = await parseResponseMessage(
         responseData?.message || "Login gagal",
       );
@@ -55,24 +61,28 @@ export function LoginForm(props: React.ComponentProps<"div">) {
         });
         return;
       }
-
+      // mengambil token
       const token = responseData?.token as string;
 
       if (!token) {
         toast.error("Token tidak ditemukan");
         return;
       }
-
+      //menyimpan cookie
       await setCookie("token", token);
-
+      localStorage.setItem("user", JSON.stringify(responseData.user));
+      // notif
       toast.success(message, {
         className: "bg-green-100 text-green-500",
       });
 
       const role = responseData?.user?.role;
+      // masuk berdasarkan role
 
       if (role === "ADMIN") {
         router.replace("/admin/home");
+      } else if (role === "KASIR") {
+        router.replace("/kasir/home");
       } else {
         router.replace("/customer/home");
       }
@@ -92,11 +102,11 @@ export function LoginForm(props: React.ComponentProps<"div">) {
     >
       <div className="w-full max-w-7xl p-4 md:p-5">
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-          <div className="relative h-[300px] md:h-[420px] lg:h-[500px] rounded-[28px] overflow-hidden">
+          <div className="relative h-[300px] md:h-[420px] lg:h-[500px] ">
             <img
               src="/login.jpg"
               alt="login"
-              className="w-full h-full object-cover shadow-lg"
+              className="w-full h-full object-cover rounded-3xl sha"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent " />
@@ -163,7 +173,7 @@ export function LoginForm(props: React.ComponentProps<"div">) {
                   >
                     Login
                   </Button>
-                 
+
                   <FieldDescription className="text-center">
                     Don&apos;t have an account? <a href="/signup">Sign up</a>
                   </FieldDescription>
